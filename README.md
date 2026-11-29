@@ -30,10 +30,15 @@ Cards: a player can own any number. Under Squad are four tabs: Squad, My Cards (
 spare), Market (six a day) and Rewards (daily and weekly). Season points are also coins, so lineup scores and ranked wins
 pay for the market. It has no database tables yet, and the server must decide every fight, reward and purchase once it does.
 
+Music: background songs play in a random order (`webapp/lib/music.js` lists them; players can turn them off from the
+login page, Settings or More). The mp3s are in `webapp/public/music/` and stay out of git, so deploy from a computer
+that has them; `node webapp/lib/music.test.mjs` says if any are missing. To add one, shrink and level it, then list it:
+`ffmpeg -i song.mp3 -vn -map_metadata -1 -af loudnorm=I=-20:TP=-2:LRA=11 -ar 44100 -b:a 128k webapp/public/music/<number>.mp3`
+
 ## Setup
 
 1. Supabase: restore the project (or make a new one and run `sql/schema.sql`), then run `sql/002_leaderboard.sql` to `sql/005_guilds.sql`.
 2. `pipeline/.env` and `webapp/.env.local` hold `DATABASE_URL` and the `NEXT_PUBLIC_SUPABASE_*` keys.
 3. Load characters with stats: `cd pipeline && pip install -r requirements.txt && python transform.py && python load.py`
 4. In GitHub → Settings → Secrets → Actions, add `DATABASE_URL` so the Thursday job can run.
-5. Tests: `python pipeline/test_battle.py`, `node webapp/lib/guild-rules.test.mjs` and `node webapp/lib/squad.test.mjs`
+5. Tests: `python pipeline/test_battle.py`, `node webapp/lib/guild-rules.test.mjs`, `node webapp/lib/squad.test.mjs` and `node webapp/lib/music.test.mjs`

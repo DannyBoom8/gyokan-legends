@@ -2,8 +2,12 @@
   "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
   "name": "gyokan-legends",
   "compatibility_date": "2026-10-01",
-  // static export from `next build` (output: 'export'); no server code, data comes from Supabase in the browser
+  // static export from `next build` (output: 'export'); data comes from Supabase in the browser. The only server code
+  // is worker.js, which answers Range requests for the music
+  "main": "worker.js",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/music/*"],
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

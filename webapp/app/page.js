@@ -7,6 +7,7 @@ import { Wordmark } from '../components/Logo'
 import Splash from '../components/Splash'
 import { startDemo } from '../lib/demo'
 import ThemeToggle from '../components/ThemeToggle'
+import MusicToggle from '../components/MusicToggle'
 
 const OFFLINE = "Can't reach the Gyokan servers right now. Try again in a moment."
 // supabase reports network failures as a retryable fetch error with status 0
@@ -122,6 +123,7 @@ export default function LandingPage() {
           </div>
 
           <ThemeToggle />
+          <MusicToggle />
         </div>
       </div>
     </main>

@@ -2,6 +2,7 @@ import { Geist, Chakra_Petch, Anton } from "next/font/google";
 import "./globals.css";
 import "./manga.css";
 import Splash from "../components/Splash";
+import Music from "../components/Music";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const display = Chakra_Petch({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display-face" });
@@ -49,6 +50,7 @@ export default function RootLayout({ children }) {
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className={`${geist.className} ${geist.variable} ${display.variable} ${poster.variable} antialiased bg-black`}>
         <Splash />
+        <Music />
         {children}
       </body>
     </html>

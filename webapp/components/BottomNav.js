@@ -6,6 +6,7 @@ import { isDemo, runDemoBattle } from '../lib/demo'
 import Icon from './Icon'
 import { Wordmark } from './Logo'
 import ThemeToggle from './ThemeToggle'
+import MusicToggle from './MusicToggle'
 import { isFantasy, isSquad } from './FantasyTabs'
 
 const noop = () => () => {}
@@ -76,6 +77,7 @@ export default function BottomNav({ active: page }) {
           </summary>
           <div className="flex flex-col gap-1 pt-1">
             <div className="px-3 py-1"><ThemeToggle /></div>
+            <div className="px-3 py-1"><MusicToggle /></div>
             {demo && (
               <button onClick={runBattle} disabled={battling} className={action}>
                 <Icon name="swords" size={22} /><span className="mn-text text-lg">{battling ? 'Battling…' : 'Battle night'}</span>
@@ -100,6 +102,7 @@ export default function BottomNav({ active: page }) {
                 </button>
               ))}
               <div className="px-3 py-1"><ThemeToggle /></div>
+              <div className="px-3 py-1"><MusicToggle /></div>
               {demo && (
                 <button onClick={runBattle} disabled={battling} className={action}>
                   <Icon name="swords" size={22} /><span className="mn-text text-lg">{battling ? 'Battling…' : 'Battle night'}</span>

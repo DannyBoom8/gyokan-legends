@@ -153,6 +153,8 @@ venv/
 webapp/.next/
 webapp/node_modules/
 webapp/.env.local
+# background songs: this repo is public, and their licence may not cover sharing the files on their own
+webapp/public/music/
 
 # General
 .DS_Store.wrangler/
