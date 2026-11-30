@@ -78,6 +78,14 @@ export const formatGold = (g) => (g || g === 0) ? `${Math.round(g / 1000000)}M` 
 
 export const formatPoints = (p) => Math.round(Number(p || 0) * 10) / 10
 
+// usernames can't hold spaces and the headings are all capitals, so "DemoPlayer" reads as one long word.
+// For display only: sign-in, search and avatars keep the stored name.
+export const displayName = (username = '') => username
+  .replace(/_+/g, ' ')
+  .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+  .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+  .trim() || username
+
 // Thursday 19:00 UTC, matching .github/workflows/battles.yml
 export const nextBattle = (now = new Date()) => {
   const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 19))

@@ -37,8 +37,8 @@ function Fixture({ fixture, mine, onOpen, index = 0 }) {
           {mine.has(c?.character_id) && <span className="label !text-[0.75rem] bg-[var(--ink)] text-[var(--paper)] px-2 py-1">Yours</span>}
         </span>
         <span className={`absolute inset-x-0 bottom-0 bg-[var(--ink)] text-[var(--paper)] py-2 ${half === 'a' ? 'text-left pl-2.5 pr-9' : 'text-right pl-9 pr-2.5'}`}>
-          <span className="poster block text-base truncate">{c?.name}</span>
-          <span className="label !text-[0.75rem] block truncate mt-1">
+          <span className="poster text-base line-clamp-2 break-words">{c?.name}</span>
+          <span className="label !text-[0.75rem] !whitespace-normal block mt-1">
             <span className="inline-block w-2 h-2 mr-1.5" style={{ background: POWER_HEX[c?.power_type] || '#71717a' }} />
             {c?.power_type} · {c?.overall}
           </span>

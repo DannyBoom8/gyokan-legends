@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '../../lib/supabase'
 import { fetchMe, byPoints } from '../../lib/social'
 import { fetchAvatars } from '../../lib/avatar'
-import { COUNTRIES, GUILD_MAX, OCCASIONS, PARTY_MAX, formatPoints } from '../../lib/game'
+import { COUNTRIES, GUILD_MAX, OCCASIONS, PARTY_MAX, formatPoints, displayName } from '../../lib/game'
 import PageSkeleton from '../../components/Skeleton'
 import { Screen, PageHead, Panel, Caption } from '../../components/Manga'
 import { PlayerList, GuildList, PlayerSheet, Portrait, Tabs, Empty } from '../../components/Players'
@@ -148,7 +148,7 @@ export default function Guild() {
                   <li key={p.id} className="box hov flex flex-col">
                     <div className="flex items-start justify-between gap-2 p-3 border-b-[3px] border-[var(--line)]">
                       <div className="min-w-0">
-                        <h3 className="poster text-2xl truncate">{p.name}</h3>
+                        <h3 className="poster text-2xl break-words">{p.name}</h3>
                         <p className="label muted mt-1.5">{p.occasion} party · {crew.length}/{PARTY_MAX}</p>
                       </div>
                       {joined && <span className="label bg-[var(--spot)] text-white px-2 py-1">You&apos;re in</span>}
@@ -159,7 +159,7 @@ export default function Guild() {
                           {m ? (
                             <button onClick={() => setSelected(m)} className="hov-thumb block w-full text-center">
                               <span className="block"><Portrait player={m} avatars={avatars} className="w-full aspect-[3/4]" /></span>
-                              <span className="block text-[0.75rem] font-semibold truncate mt-1">{m.username}{p.captain_id === m.user_id && <span className="sr-only">, captain</span>}</span>
+                              <span className="text-[0.75rem] leading-tight font-semibold line-clamp-2 break-words mt-1">{displayName(m.username)}{p.captain_id === m.user_id && <span className="sr-only">, captain</span>}</span>
                               {p.captain_id === m.user_id && <span aria-hidden="true" className="label muted block !text-[0.75rem]">Captain</span>}
                             </button>
                           ) : <span className="block aspect-[3/4] border-2 border-dashed border-[var(--line)] opacity-60"><span className="sr-only">Open seat</span></span>}

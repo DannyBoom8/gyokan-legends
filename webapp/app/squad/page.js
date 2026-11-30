@@ -118,7 +118,7 @@ export default function Squad() {
               <RankTag upgrades={card.upgrades} className="absolute right-0 bottom-0 text-lg sm:text-2xl" />
             </span>
           </span>
-          <span className="poster text-xs sm:text-sm block w-full text-center truncate">{c?.name}</span>
+          <span className="poster text-xs sm:text-sm w-full text-center shrink-0 line-clamp-2 break-words max-sm:min-h-[2.16em]">{c?.name}</span>
         </button>
       </div>
     )

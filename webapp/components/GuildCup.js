@@ -11,6 +11,7 @@ import { Empty } from './Players'
 import Icon from './Icon'
 import Bouts from './Bouts'
 import Bracket, { roundName } from './Bracket'
+import { displayName } from '../lib/game'
 
 // the weekly knockout between tournament parties from every guild
 export default function GuildCup({ me, parties, seats, onParties }) {
@@ -29,7 +30,7 @@ export default function GuildCup({ me, parties, seats, onParties }) {
       supabase.from('cups').select('*').order('id', { ascending: false }),
       byPoints(),
     ])
-    setData({ failed: !!failed, squad: !!squad, field: field || [], fieldSeats: fieldSeats || [], cups: cups || [], names: Object.fromEntries((players || []).map(p => [p.user_id, p.username])) })
+    setData({ failed: !!failed, squad: !!squad, field: field || [], fieldSeats: fieldSeats || [], cups: cups || [], names: Object.fromEntries((players || []).map(p => [p.user_id, displayName(p.username)])) })
   }
 
   useEffect(() => { load() }, [seats])

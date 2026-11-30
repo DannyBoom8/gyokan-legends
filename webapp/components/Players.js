@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../lib/supabase'
-import { COUNTRIES, formatPoints, rankInfo } from '../lib/game'
+import { COUNTRIES, formatPoints, rankInfo, displayName } from '../lib/game'
 import { record, squadFight } from '../lib/social'
 import { DAILY_FIGHTS } from '../lib/squad'
 import { avatarFor } from '../lib/avatar'
@@ -50,17 +50,17 @@ export function PlayerList({ rows, me, avatars, onOpen, showGuild = true }) {
           return (
             <li key={r.user_id} aria-current={isMe ? 'true' : undefined}>
               <button onClick={() => onOpen(r)}
-                className={`hov-row art w-full flex items-center gap-3 p-3 text-left ${isMe ? 'bg-[color-mix(in_oklab,var(--spot)_20%,var(--panel))]' : ''}`}>
+                className={`hov-row art w-full flex items-center gap-2.5 sm:gap-3 p-3 text-left ${isMe ? 'bg-[color-mix(in_oklab,var(--spot)_20%,var(--panel))]' : ''}`}>
                 <span className={place(i)}>{i + 1}</span>
                 <Portrait player={r} avatars={avatars} />
                 <span className="flex-1 min-w-0">
-                  <span className="poster block text-xl truncate">
-                    {r.username}
+                  <span className="poster block text-lg sm:text-xl break-words">
+                    {displayName(r.username)}
                     {r.is_legend && <><Icon name="crown" size={16} className="inline ml-1.5 -mt-1" /><span className="sr-only"> Legend</span></>}
                   </span>
                   <span className="flex items-center gap-2 min-w-0 mt-1.5">
                   <ChampionBadge wins={r.cup_wins} />
-                  <span className="label block truncate !tracking-[0.08em]">
+                  <span className="label block !whitespace-normal !tracking-[0.08em]">
                     <span className={rank.color}>{rank.name}</span>
                     {showGuild && r.guild_tag && <span className="muted"> · {r.guild_tag}</span>}
                     {!showGuild && r.guild_role === 'leader' && <span className="muted"> · Leader</span>}
@@ -69,7 +69,7 @@ export function PlayerList({ rows, me, avatars, onOpen, showGuild = true }) {
                   </span>
                   </span>
                 </span>
-                <span className="poster text-3xl">{formatPoints(r.season_points)}<span className="sr-only"> season points</span></span>
+                <span className="poster text-2xl sm:text-3xl">{formatPoints(r.season_points)}<span className="sr-only"> season points</span></span>
               </button>
             </li>
           )
@@ -139,11 +139,11 @@ export function PlayerSheet({ player, me, avatars, onClose, onChange }) {
 
   return (
     <>
-    <dialog ref={ref} onClose={onClose} onClick={e => e.target === ref.current && onClose()} aria-label={player.username} className="picker">
+    <dialog ref={ref} onClose={onClose} onClick={e => e.target === ref.current && onClose()} aria-label={displayName(player.username)} className="picker">
       <div className="flex items-center gap-3 p-4 border-b-[3px] border-current">
         <Portrait player={player} avatars={avatars} className="w-16 h-20" />
         <div className="flex-1 min-w-0">
-          <h2 className="poster text-xl min-[360px]:text-2xl sm:text-3xl break-words">{player.username}</h2>
+          <h2 className="poster text-xl min-[360px]:text-2xl sm:text-3xl break-words">{displayName(player.username)}</h2>
           <p className="label muted !whitespace-normal mt-1.5">{player.guild_name ? `${player.guild_tag} · ${player.guild_name}` : 'No guild'} · {COUNTRIES[player.country_code] || player.country_code}</p>
           <p className={`label mt-1 ${rankInfo(player.current_rank).color}`}>{player.current_rank}</p>
           {player.cup_wins > 0 && <p className="mt-2"><ChampionBadge wins={player.cup_wins}><span aria-hidden="true">Cup champion </span></ChampionBadge></p>}

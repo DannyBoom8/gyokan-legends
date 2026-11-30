@@ -35,7 +35,7 @@
 .mg ::selection { background: var(--spot); color: #fff; }
 .mg :focus-visible { outline: 3px solid var(--spot); outline-offset: -3px; }
 .mg .muted { color: var(--muted); }
-.mg .poster { font-family: var(--font-poster), Impact, sans-serif; text-transform: uppercase; line-height: 1.08; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.mg .poster { font-family: var(--font-poster), Impact, sans-serif; text-transform: uppercase; line-height: 1.08; letter-spacing: 0.045em; word-spacing: 0.08em; font-variant-numeric: tabular-nums; }
 
 /* a panel is an ink shape with the paper inset inside it, so slanted edges keep their border */
 .mg .panel { position: relative; display: flex; background: var(--line); padding: 3px; clip-path: var(--shape, none); }
@@ -66,7 +66,7 @@
 .mg .box { background: var(--panel); border: 3px solid var(--line); }
 .mg .ink-panel { background: #12100e; color: #f3efe4; --ink: #f3efe4; --muted: #b6b1a5; }
 
-.mg .btn, .mg .btn-spot { font-family: var(--font-poster), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; }
+.mg .btn, .mg .btn-spot { font-family: var(--font-poster), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.065em; word-spacing: 0.08em; line-height: 1; }
 .mg .btn { border: 2px solid var(--line); transition: background-color 150ms ease, color 150ms ease, scale 150ms var(--ease-out), translate 150ms var(--ease-out), box-shadow 150ms var(--ease-out); }
 .mg .btn:active:not(:disabled) { scale: 0.97; }
 .mg .btn[aria-pressed="true"], .mg .btn[aria-selected="true"], .mg .btn[aria-current="page"] { background: var(--spot); border-color: var(--spot); color: #fff; }
@@ -242,7 +242,7 @@
 }
 .picker[open] { display: flex; flex-direction: column; animation: pop-in 180ms var(--ease-out); }
 .picker::backdrop { background: rgb(0 0 0 / 0.7); }
-.picker .poster { font-family: var(--font-poster), Impact, sans-serif; text-transform: uppercase; }
+.picker .poster { font-family: var(--font-poster), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.045em; word-spacing: 0.08em; }
 
 /* battle replay: the damage number lands on whoever was hit */
 .picker .hit-pop { animation: hit-pop 280ms var(--ease-out) backwards; }
@@ -284,7 +284,7 @@
 .mn-sheet { background: var(--panel); border: 3px solid var(--line); }
 .mn-item { color: var(--muted); transition: background-color 150ms ease, color 150ms ease; }
 .mn-item svg { flex-shrink: 0; }
-.mn-text { font-family: var(--font-poster), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; }
+.mn-text { font-family: var(--font-poster), Impact, sans-serif; text-transform: uppercase; letter-spacing: 0.065em; word-spacing: 0.08em; line-height: 1; }
 .mn-item[aria-current="page"], .mn-item[data-on="true"] { background: var(--spot); color: #fff; }
 .mn-side .mn-item[aria-current="page"] { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
 .mn-item:focus-visible { outline: 3px solid var(--spot-text); outline-offset: -3px; }

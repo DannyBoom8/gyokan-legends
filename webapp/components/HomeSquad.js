@@ -61,7 +61,7 @@ export default function HomeSquad({ squad }) {
                     {cardNote(f, pool) && <span className="label !text-[0.75rem] absolute left-0 top-0 bg-[var(--spot)] !text-[#fff] px-1 py-0.5">{cardNote(f, pool)[0]}</span>}
                     <RankTag upgrades={f.upgrades} className="absolute right-0 bottom-0 text-lg" />
                   </span>
-                  <span className="poster text-xs 2xl:text-sm block w-full text-center truncate">{f.character?.name}</span>
+                  <span className="poster text-xs 2xl:text-sm w-full text-center shrink-0 line-clamp-2 break-words lg:max-2xl:min-h-[2.16em]">{f.character?.name}</span>
                 </button>
               </li>
             ))}

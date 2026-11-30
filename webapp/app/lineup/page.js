@@ -121,7 +121,7 @@ export default function Lineup() {
             <span className="tag poster text-sm right-0 bottom-0">{c?.overall}</span>
             </span>
           </span>
-          <span className="poster text-xs sm:text-sm block text-center truncate">{c?.name}</span>
+          <span className="poster text-xs sm:text-sm text-center shrink-0 line-clamp-2 break-words max-sm:min-h-[2.16em]">{c?.name}</span>
         </button>
         {open && (
           <>
@@ -134,7 +134,7 @@ export default function Lineup() {
                   <img src={c?.image_url} alt="" className="w-16 h-20 object-cover object-top border-2 border-[var(--line)] flex-shrink-0" />
                   <div className="min-w-0">
                     <p className="poster text-xl">{c?.name}</p>
-                    <p className="muted text-xs truncate mt-1">{c?.anime_title}</p>
+                    <p className="muted text-xs break-words mt-1">{c?.anime_title}</p>
                     <p className="label type-text !text-[0.75rem] mt-2 !whitespace-normal">{c?.power_type} · OVR {c?.overall} · {formatGold(c?.gold_cost)}</p>
                     <p className="label muted !text-[0.75rem] mt-1">{def.type} · {def.points} pts / win</p>
                   </div>
@@ -224,8 +224,8 @@ export default function Lineup() {
                                 <span className="tag poster text-sm right-0 bottom-0">{slot.characters?.overall ?? '—'}</span>
                               </span>
                               <span className="flex-1 min-w-0">
-                                <span className="poster block text-lg truncate">{slot.characters?.name}</span>
-                                <span className="block muted text-xs truncate mt-1">{slot.characters?.anime_title}</span>
+                                <span className="poster block text-lg break-words">{slot.characters?.name}</span>
+                                <span className="block muted text-xs break-words mt-1">{slot.characters?.anime_title}</span>
                                 <span className="label type-text block mt-2 !text-[0.75rem]">{slot.characters?.power_type || '—'}</span>
                               </span>
                             </button>

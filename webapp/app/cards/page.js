@@ -51,7 +51,7 @@ export default function Cards() {
                       {c.slot && <span className="tag poster text-xs left-0 top-1.5">Squad</span>}
                       {c.locked && <span className="tag poster text-xs left-0 bottom-0">Locked</span>}
                     </CardArt>
-                    <span className="poster text-xs sm:text-sm block w-full text-center truncate">{name(c)}</span>
+                    <span className="poster text-xs sm:text-sm w-full text-center shrink-0 line-clamp-2 break-words">{name(c)}</span>
                   </button>
                 </li>
               )

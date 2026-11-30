@@ -17,7 +17,7 @@
 @media (hover:hover) and (pointer:fine){.ux .ux-tool:hover{border-color:var(--ink);background:var(--alt);translate:0 -2px}}
 .ux .ux-tool:active{scale:.985}
 .ux .ux-tool-ic{width:48px;height:48px;border-radius:10px;background:var(--alt);display:flex;align-items:center;justify-content:center}
-.ux .ux-tool-t{font:400 20px var(--font-poster),Impact,sans-serif;letter-spacing:-.01em}
+.ux .ux-tool-t{font:400 20px var(--font-poster),Impact,sans-serif}
 .ux .ux-tool-d{font:400 15px/1.5 var(--font-geist),sans-serif;color:var(--muted);flex:1}
 .ux .ux-tool-c{font:500 13px var(--font-geist),sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--subtle)}
 .ux .ux-tool-note{margin:8px 0 0;font:400 16px var(--font-geist),sans-serif;color:var(--muted)}
@@ -27,7 +27,7 @@
 /* boxes and forms */
 .ux .app-box{border:.8px solid var(--border);border-radius:12px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:20px;min-width:0}
 @media (max-width:699px){.ux .app-box{padding:16px}}
-.ux .app-h{margin:0;font:400 22px var(--font-poster),Impact,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.ux .app-h{margin:0;font:400 22px var(--font-poster),Impact,sans-serif;color:var(--ink)}
 .ux .app-hint,.ux .app-note{margin:0;font:400 15px/1.5 var(--font-geist),sans-serif;color:var(--muted)}
 .ux .app-note{padding:14px 16px;background:var(--alt);border-radius:8px}
 .ux .app-status{margin:0;min-height:1.4em;font:500 15px var(--font-geist),sans-serif;color:var(--muted)}
@@ -162,7 +162,8 @@
 .ux :is(.ux-tool,.ux-tool-chip,.ux-tool-ic,.app-box,.app-btn,.app-input,.app-drop,.app-item,.app-icon,.app-note,.app-result,.app-details,.app-tab,.app-thumb,.game-cat,.hang-k,.imp-face,.cha-stage){border-radius:0}
 .ux :is(.app-box,.app-btn,.app-input,.game-cat,.hang-k){border-width:2px}
 .ux .app-box{border:3px solid var(--line)}
-.ux :is(.app-btn,.game-cat strong,.app-h){font-family:var(--font-poster),Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+.ux :is(.app-btn,.game-cat strong,.app-h){font-family:var(--font-poster),Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.065em}
+.ux :is(.ux-tool-t,.game-msg,.imp-count,.imp-face,.cha-name,.pal-hex){letter-spacing:.045em;word-spacing:.08em}
 .ux .app-btn{font-size:18px}
 .ux.box .app-box{border:0;padding:0;background:transparent}
 @media (hover:hover) and (pointer:fine){

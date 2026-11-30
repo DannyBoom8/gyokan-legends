@@ -10,7 +10,7 @@ import AvatarPicker from '../../components/AvatarPicker'
 import { fetchAvatars, avatarFor } from '../../lib/avatar'
 import { fetchMe, byPoints, record } from '../../lib/social'
 import { weekOf } from '../../lib/guild-rules'
-import { BUDGET, COUNTRIES, PARTY_MAX, RANKS, formatPoints, nextBattle, nextRank, rankInfo } from '../../lib/game'
+import { BUDGET, COUNTRIES, PARTY_MAX, RANKS, formatPoints, nextBattle, nextRank, rankInfo, displayName } from '../../lib/game'
 
 // ticks on its own so the rest of the page doesn't re-render every second
 function Countdown({ target }) {
@@ -144,8 +144,8 @@ export default function Dashboard() {
   const gap = rival ? formatPoints(Math.abs(rival.season_points - seasonPoints)) : 0
   const standing = place < 0 ? (board.length ? 'Outside the top 100' : 'Leaderboard unavailable')
     : !rival ? 'First on the board'
-    : place > 0 ? `${gap} pts behind ${rival.username}`
-    : `${gap} pts ahead of ${rival.username}`
+    : place > 0 ? `${gap} pts behind ${displayName(rival.username)}`
+    : `${gap} pts ahead of ${displayName(rival.username)}`
 
   // derived from real state, nothing invented
   const { me, party, nakama, weekFights, guildRank, place: guildPlace, members } = social
@@ -186,7 +186,7 @@ export default function Dashboard() {
             <div className="@container flex flex-col items-start gap-5 pb-5 lg:gap-2 lg:pb-2 lg:min-h-0">
               <p className="caption label">Welcome back</p>
               <div className="w-full px-4 md:px-6 flex flex-col items-start gap-4 lg:gap-2 lg:my-auto">
-                <h1 className="poster text-[clamp(1.75rem,16cqi,3.75rem)] lg:text-[clamp(1.75rem,11cqi,3.25rem)] break-all">{user?.username}</h1>
+                <h1 className="poster text-[clamp(1.75rem,16cqi,3.75rem)] lg:text-[clamp(1.75rem,11cqi,3.25rem)] break-words">{displayName(user?.username)}</h1>
                 <p className="label"><span className="bg-[var(--spot)] text-white px-2.5 py-1 mr-2">{rank.name}</span><span className="muted">Tier {tier + 1} of {RANKS.length}{isLegend ? ' · Legend' : ''}</span></p>
                 <p className="label muted">{formatPoints(rankData?.all_time_points)} points all-time</p>
               </div>

@@ -9,6 +9,7 @@ import RankTag, { rankLetter } from './RankTag'
 import { Panel, Caption } from './Manga'
 import { Empty } from './Players'
 import Arena from './Arena'
+import { displayName } from '../lib/game'
 
 // one on one: spar or battle any other squad
 export default function Versus({ me }) {
@@ -100,7 +101,7 @@ export default function Versus({ me }) {
           {rivals.map(p => (
             <li key={p.user_id} className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3">
               <div className="flex-1 min-w-[8rem]">
-                <p className="poster text-xl break-words">{p.username}</p>
+                <p className="poster text-xl break-words">{displayName(p.username)}</p>
                 <p className="label muted mt-1 !whitespace-normal">Squad rank {CARD_RANKS[p.rank]}{p.guild_tag ? ` · ${p.guild_tag}` : ''}{p.reach ? '' : ' · spar only'}</p>
               </div>
               <ul className="flex gap-1">
@@ -112,8 +113,8 @@ export default function Versus({ me }) {
                 ))}
               </ul>
               <div className="grid grid-cols-2 gap-2 w-full sm:w-auto">
-                <button onClick={() => fight(p, false)} disabled={busy} aria-label={`Spar with ${p.username}`} className="btn text-base px-3 py-2.5">Spar</button>
-                <button onClick={() => fight(p, true)} disabled={busy || left < 1 || !p.reach} aria-label={`Ranked battle against ${p.username}`} className="btn-spot text-base px-3 py-2.5">Battle</button>
+                <button onClick={() => fight(p, false)} disabled={busy} aria-label={`Spar with ${displayName(p.username)}`} className="btn text-base px-3 py-2.5">Spar</button>
+                <button onClick={() => fight(p, true)} disabled={busy || left < 1 || !p.reach} aria-label={`Ranked battle against ${displayName(p.username)}`} className="btn-spot text-base px-3 py-2.5">Battle</button>
               </div>
             </li>
           ))}

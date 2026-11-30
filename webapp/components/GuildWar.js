@@ -7,6 +7,7 @@ import { weekOf } from '../lib/guild-rules'
 import { Panel, Caption } from './Manga'
 import { Empty } from './Players'
 import Bouts from './Bouts'
+import { displayName } from '../lib/game'
 
 // my battle party against another guild's, each member bringing their squad
 export default function GuildWar({ me, guilds, parties, seats, onParties }) {
@@ -24,7 +25,7 @@ export default function GuildWar({ me, guilds, parties, seats, onParties }) {
       supabase.from('wars').select('*').or(`guild_id.eq.${me.guild_id},opponent_id.eq.${me.guild_id}`).order('id', { ascending: false }).limit(10),
       byPoints(),
     ])
-    setData({ failed: !!failed, squad: !!squad, rivals: rivals || [], rivalSeats: rivalSeats || [], wars: wars || [], names: Object.fromEntries((players || []).map(p => [p.user_id, p.username])) })
+    setData({ failed: !!failed, squad: !!squad, rivals: rivals || [], rivalSeats: rivalSeats || [], wars: wars || [], names: Object.fromEntries((players || []).map(p => [p.user_id, displayName(p.username)])) })
   }
 
   useEffect(() => { load() }, [seats])

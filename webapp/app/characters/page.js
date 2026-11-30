@@ -120,7 +120,7 @@ function CharactersContent() {
         className="field mb-3"
       />
 
-      <div className="flex gap-2 overflow-x-auto scrollbar-hide mb-3">
+      <div className="flex flex-wrap gap-2 mb-3">
         {FILTERS.map(pt => (
           <button key={pt} onClick={() => setFilter(pt)} aria-pressed={filter === pt}
             className="btn flex-shrink-0 text-base px-4 py-2.5">
