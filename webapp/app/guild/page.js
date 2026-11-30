@@ -52,7 +52,7 @@ export default function Guild() {
     setBusy(false)
   }
 
-  if (!data) return <PageSkeleton nav="guild" title="Guild" width="max-w-3xl" />
+  if (!data) return <PageSkeleton nav="guild" title="Guild" />
 
   const { me, country, guilds, members, parties, seats } = data
   const guild = guilds.find(g => g.guild_id === me.guild_id)
@@ -63,14 +63,14 @@ export default function Guild() {
   )
 
   if (data.failed) return (
-    <Screen nav="guild" width="max-w-3xl">
+    <Screen nav="guild">
       <PageHead title="Guilds" />
       <Empty>Guilds aren&apos;t set up yet.</Empty>
     </Screen>
   )
 
   if (!guild) return (
-    <Screen nav="guild" width="max-w-3xl">
+    <Screen nav="guild">
       <PageHead title="Guilds" sub={`Join one in ${COUNTRIES[country]}, or start your own`} />
       {alert}
       <Panel i={1} className="hov mb-3" pageClass="flex flex-col">
@@ -96,7 +96,7 @@ export default function Guild() {
   const stats = [[`${COUNTRIES[country]} rank`, `#${guildPlace}`], ['Guild points', formatPoints(guild.season_points)], ['Your place', `#${myPlace}`]]
 
   return (
-    <Screen nav="guild" width="max-w-3xl">
+    <Screen nav="guild">
       <PageHead title={guild.name} sub={`${guild.tag} · ${COUNTRIES[country]} · ${guild.members}/${GUILD_MAX} members`}
         aside={
           <button disabled={busy} onBlur={() => setLeaving(false)} aria-pressed={leaving}
@@ -109,7 +109,7 @@ export default function Guild() {
         <dl className="grid grid-cols-3 divide-x-2 divide-current/25 p-4">
           {stats.map(([k, v]) => (
             <div key={k} className="px-3 first:pl-0">
-              <dt className="label muted !text-[0.625rem] !whitespace-normal">{k}</dt>
+              <dt className="label muted !text-[0.75rem] !whitespace-normal">{k}</dt>
               <dd className="poster text-3xl mt-1.5">{v}</dd>
             </div>
           ))}
@@ -159,8 +159,8 @@ export default function Guild() {
                           {m ? (
                             <button onClick={() => setSelected(m)} className="hov-thumb block w-full text-center">
                               <span className="block"><Portrait player={m} avatars={avatars} className="w-full aspect-[3/4]" /></span>
-                              <span className="block text-[0.6875rem] font-semibold truncate mt-1">{m.username}{p.captain_id === m.user_id && <span className="sr-only">, captain</span>}</span>
-                              {p.captain_id === m.user_id && <span aria-hidden="true" className="label muted block !text-[0.5625rem]">Captain</span>}
+                              <span className="block text-[0.75rem] font-semibold truncate mt-1">{m.username}{p.captain_id === m.user_id && <span className="sr-only">, captain</span>}</span>
+                              {p.captain_id === m.user_id && <span aria-hidden="true" className="label muted block !text-[0.75rem]">Captain</span>}
                             </button>
                           ) : <span className="block aspect-[3/4] border-2 border-dashed border-[var(--line)] opacity-60"><span className="sr-only">Open seat</span></span>}
                         </li>

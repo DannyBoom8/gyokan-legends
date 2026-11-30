@@ -47,7 +47,6 @@ export function newRound(tracks, last, random = Math.random) {
 export const isOn = () => {
   try { return localStorage.getItem(KEY) !== 'off' } catch { return true }
 }
-export const nowPlaying = () => current
 export function subscribe(cb) {
   listeners.add(cb)
   return () => listeners.delete(cb)

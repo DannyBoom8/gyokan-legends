@@ -130,12 +130,12 @@ function CharactersContent() {
       </div>
 
       {loading ? (
-        <div className="skeleton-wrap grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" role="status" aria-label="Loading">
+        <div className="skeleton-wrap grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 2xl:grid-cols-7 gap-3" role="status" aria-label="Loading">
           {Array.from({ length: 10 }, (_, i) => <Sk key={i} className="aspect-[3/4]" style={{ animationDelay: `${i * 80}ms` }} />)}
         </div>
       ) : (
         <>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 2xl:grid-cols-7 gap-3">
             {characters.map(char => {
               const alreadyIn = lineupIds.includes(char.character_id)
               return (
@@ -146,16 +146,16 @@ function CharactersContent() {
                     </span>
                     <span className="tag poster text-lg left-0 top-0"><span className="sr-only">Rated </span>{char.overall || '—'}</span>
                     <span className="block px-2.5 pt-2">
-                      <span className="poster block text-lg truncate">{char.name}</span>
-                      <span className="block muted text-xs truncate mt-1">{char.anime_title}</span>
+                      <span className="poster text-lg line-clamp-2 break-words">{char.name}</span>
+                      <span className="muted text-xs line-clamp-2 break-words mt-1">{char.anime_title}</span>
                     </span>
                   </button>
                   <div className="px-2.5 pt-2 pb-2.5 mt-auto" style={{ '--tc': POWER_HEX[char.power_type] || '#71717a' }}>
                     <div className="flex items-end justify-between gap-2">
-                      <span className="label type-text !text-[0.6875rem] truncate">{char.power_type || '—'}</span>
+                      <span className="label type-text !text-[0.75rem] truncate">{char.power_type || '—'}</span>
                       <span className="poster text-xl">{formatGold(char.gold_cost)}</span>
                     </div>
-                    <p className="label muted !text-[0.625rem] mt-1">{formatFavs(char.favourites)} favs</p>
+                    <p className="label muted !text-[0.75rem] mt-1">{formatFavs(char.favourites)} favs</p>
                     {isSelecting && (
                       alreadyIn ? <p className="label muted text-center py-2.5 mt-2">In your lineup</p>
                         : char.gold_cost > goldLeft ? <p className="label muted text-center py-2.5 mt-2">Too pricey</p>

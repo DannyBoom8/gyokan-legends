@@ -157,4 +157,5 @@ webapp/.env.local
 webapp/public/music/
 
 # General
-.DS_Store.wrangler/
+.DS_Store
+.wrangler/

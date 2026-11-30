@@ -73,7 +73,7 @@ export default function BottomNav({ active: page }) {
         <details className="group pb-2">
           <summary className="mn-item flex items-center gap-4 px-5 py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
             <Icon name="gear" size={22} /><span className="mn-text text-lg flex-1">Settings</span>
-            {demo && <span className="label !text-[0.625rem] bg-[var(--spot)] text-white px-2 py-1">Demo</span>}
+            {demo && <span className="label !text-[0.75rem] bg-[var(--spot)] text-white px-2 py-1">Demo</span>}
           </summary>
           <div className="flex flex-col gap-1 pt-1">
             <div className="px-3 py-1"><ThemeToggle /></div>
@@ -117,7 +117,7 @@ export default function BottomNav({ active: page }) {
       )}
 
       {demo && (
-        <p className="demo-flag label md:hidden fixed top-3 right-3 z-50 bg-[var(--spot)] text-white px-3 py-1.5 !text-[0.6875rem] pointer-events-none">Demo</p>
+        <p className="demo-flag label md:hidden fixed top-3 right-3 z-50 bg-[var(--spot)] text-white px-3 py-1.5 !text-[0.75rem] pointer-events-none">Demo</p>
       )}
       <nav className="mn mn-bar md:hidden fixed bottom-0 left-0 right-0 z-50" aria-label="Main">
         <div className="flex items-stretch pb-safe">

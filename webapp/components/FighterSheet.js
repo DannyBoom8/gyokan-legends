@@ -51,7 +51,7 @@ export default function FighterSheet({ card, cards, chars, pool, coins, error, b
             </div>
           )}
         </div>
-        <button onClick={onClose} className="label self-start border-2 border-current px-3 py-2">Close</button>
+        <button onClick={onClose} className="tap-accent label self-start border-2 border-current px-3 py-2">Close</button>
       </div>
 
       <div className="relative overflow-y-auto">

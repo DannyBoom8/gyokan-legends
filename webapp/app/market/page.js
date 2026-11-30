@@ -38,7 +38,7 @@ export default function Market() {
           <p className="muted text-sm mb-3">Six new cards every day, from midnight UTC. A card you buy joins My Cards.</p>
           {error && <p role="alert" className="box text-sm font-semibold px-4 py-3 mb-3" style={{ color: 'var(--spot-text)' }}>{error}</p>}
           <p role="status" className="poster text-xl mb-2 empty:hidden">{bought && `${bought} joined your cards`}</p>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-3">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 2xl:grid-cols-8 gap-3 mb-3">
             {stock.items.map(item => {
               const c = stock.chars[item.character_id]
               const open = marketOpen(item.rank, season), short = coins < item.price
@@ -48,8 +48,8 @@ export default function Market() {
                   <CardArt upgrades={RANK_START[item.rank]} character={c} />
                   <div className="flex-1 min-w-0">
                     <p className="poster text-base truncate">{c?.name}</p>
-                    <p className="label muted !text-[0.625rem] mt-1 !whitespace-normal">Rank {CARD_RANKS[item.rank]} · {c?.power_type}{item.big ? ' · Big name' : ''}</p>
-                    <p className="label !text-[0.625rem] mt-1">{item.price} coins</p>
+                    <p className="label muted !text-[0.75rem] mt-1 !whitespace-normal">Rank {CARD_RANKS[item.rank]} · {c?.power_type}{item.big ? ' · Big name' : ''}</p>
+                    <p className="label !text-[0.75rem] mt-1">{item.price} coins</p>
                   </div>
                   <button disabled={busy || item.sold || !open || short} aria-pressed={asking} onBlur={() => setConfirm(null)}
                     onClick={(e) => {

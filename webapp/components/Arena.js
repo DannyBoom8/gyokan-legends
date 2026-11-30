@@ -72,7 +72,7 @@ export default function Arena({ result, chars, rival, home, label, onSpend, onCl
     <dialog ref={dialog} onClose={onClose} aria-label={`Battle against ${rival}`} className="picker arena">
       <div className="flex items-center justify-between gap-3 p-3 border-b-[3px] border-current">
         <p className="label !whitespace-normal">{home || 'You'} vs {rival} · {label || (result.ranked ? 'Battle' : 'Spar, levels evened')}</p>
-        <button onClick={onClose} className="label border-2 border-current px-3 py-2">Close</button>
+        <button onClick={onClose} className="tap-accent label border-2 border-current px-3 py-2">Close</button>
       </div>
 
       <div className="overflow-y-auto">
@@ -124,9 +124,9 @@ export default function Arena({ result, chars, rival, home, label, onSpend, onCl
                     <p className="poster text-lg mt-2 line-clamp-2 break-words">{c?.name}</p>
                     <p className="label muted mb-1.5 flex items-center gap-1.5 min-w-0"><RankTag upgrades={f.upgrades} className="text-sm" /><span className="truncate">{f.power_type}</span></p>
                     <Bar value={hp} max={fighterHp(f)} color="var(--spot)" label={`${c?.name} health`} />
-                    <p className="label muted !text-[0.625rem] mt-1 mb-1">{hp} health</p>
+                    <p className="label muted !text-[0.75rem] mt-1 mb-1">{hp} health</p>
                     <Bar value={ev.meter[side]} max={100} color="var(--ink)" label={`${c?.name} special charge`} />
-                    <p className="label muted !text-[0.625rem] mt-1">Special charge</p>
+                    <p className="label muted !text-[0.75rem] mt-1">Special charge</p>
                   </div>
                 )
               })}

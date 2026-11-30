@@ -10,7 +10,7 @@ export default function CardArt({ upgrades, character, badge, className = 'relat
         <img src={character?.image_url} alt="" loading="lazy" className="w-full h-full object-cover object-top" />
       </span>
       <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: POWER_HEX[character?.power_type] }} />
-      {badge && <span className="label !text-[0.5625rem] absolute right-0 top-1.5 bg-[var(--spot)] !text-[#fff] px-1 py-0.5">{badge}</span>}
+      {badge && <span className="label !text-[0.75rem] absolute right-0 top-1.5 bg-[var(--spot)] !text-[#fff] px-1 py-0.5">{badge}</span>}
       {children}
       <RankTag upgrades={upgrades} className={`absolute right-0 bottom-0 ${tag}`} />
     </span>

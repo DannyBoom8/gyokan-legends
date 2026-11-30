@@ -34,13 +34,13 @@ export default function Battle() {
     load()
   }, [])
 
-  if (!data) return <PageSkeleton nav="battle" title="Battle" width="max-w-3xl" />
+  if (!data) return <PageSkeleton nav="battle" title="Battle" />
 
   const { me, guilds, parties, seats } = data
   const toParties = () => router.push('/guild?tab=parties')
 
   return (
-    <Screen nav="battle" width="max-w-3xl">
+    <Screen nav="battle">
       <PageHead title="Battle" sub="Your squad against theirs" />
       <Tabs label="Kind of battle" tabs={[['versus', 'Versus'], ['war', 'Guild war'], ['cup', 'Tournament']]} value={tab} onChange={setTab} />
 

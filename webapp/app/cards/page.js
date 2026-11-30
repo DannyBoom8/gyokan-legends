@@ -39,7 +39,7 @@ export default function Cards() {
             ))}
           </div>
           {error && !selected && <p role="alert" className="box text-sm font-semibold px-4 py-3 mb-3" style={{ color: 'var(--spot-text)' }}>{error}</p>}
-          <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+          <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 2xl:grid-cols-8 gap-2">
             {shown.map(c => {
               const note = cardNote(c, squad.pool)
               return (

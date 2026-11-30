@@ -58,10 +58,10 @@ export default function HomeSquad({ squad }) {
                   className="hov-thumb w-full h-full flex flex-col gap-1">
                   <span data-rank={rankLetter(f.upgrades)} className="rank-frame art relative block w-full overflow-hidden aspect-[3/4] lg:aspect-auto lg:flex-1 lg:min-h-0">
                     <img src={f.character?.image_url} alt="" className="absolute inset-0 w-full h-full object-cover object-top" />
-                    {cardNote(f, pool) && <span className="label !text-[0.5625rem] absolute left-0 top-0 bg-[var(--spot)] !text-[#fff] px-1 py-0.5">{cardNote(f, pool)[0]}</span>}
+                    {cardNote(f, pool) && <span className="label !text-[0.75rem] absolute left-0 top-0 bg-[var(--spot)] !text-[#fff] px-1 py-0.5">{cardNote(f, pool)[0]}</span>}
                     <RankTag upgrades={f.upgrades} className="absolute right-0 bottom-0 text-lg" />
                   </span>
-                  <span className="poster text-xs xl:text-sm block w-full text-center truncate">{f.character?.name}</span>
+                  <span className="poster text-xs 2xl:text-sm block w-full text-center truncate">{f.character?.name}</span>
                 </button>
               </li>
             ))}

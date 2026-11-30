@@ -7,7 +7,7 @@ export default function CharacterTile({ character, note, chosen, onClick }) {
         {chosen && <span className="poster absolute left-0 top-0 bg-[var(--spot)] text-white text-sm px-2 py-1">Chosen</span>}
       </span>
       <span className="text-xs font-semibold line-clamp-2 break-words mt-1">{character.name}</span>
-      <span className="label muted block !text-[0.5625rem] mt-0.5 !whitespace-normal">{note}</span>
+      <span className="label muted block !text-[0.75rem] mt-0.5 !whitespace-normal">{note}</span>
     </button>
   )
 }

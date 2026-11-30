@@ -30,7 +30,7 @@ function Options({ data, busy, error, act, onClose }) {
     <dialog ref={ref} onClose={onClose} onClick={e => e.target === ref.current && onClose()} aria-label="Squad options" className="picker">
       <div className="flex items-center justify-between gap-3 p-3 border-b-[3px] border-current">
         <h2 className="poster text-2xl">Squad rank {CARD_RANKS[rank]}</h2>
-        <button onClick={onClose} className="label border-2 border-current px-3 py-2">Close</button>
+        <button onClick={onClose} className="tap-accent label border-2 border-current px-3 py-2">Close</button>
       </div>
       <div className="relative overflow-y-auto p-3 flex flex-col gap-4">
         {error && <p role="alert" className="text-sm font-semibold" style={{ color: 'var(--spot-text)' }}>{error}</p>}
@@ -90,7 +90,7 @@ export default function Squad() {
   )
 
   if (!mine.length) return (
-    <Screen nav="squad" width="max-w-3xl">
+    <Screen nav="squad">
       <PageHead title="My Squad" sub="Everyone starts equally strong. You decide how they grow." />
       <StartCards busy={busy} error={error} onStart={(args) => act('squad_create', args, () => window.scrollTo(0, 0))} />
     </Screen>
@@ -107,14 +107,14 @@ export default function Squad() {
         <button onClick={() => { setError(''); setOpen(card.card_id) }}
           aria-label={`${c?.name}, rank ${rankLetter(card.upgrades)} ${c?.power_type}, fights number ${slot}${note ? `, ${note[1]}` : ''}`}
           className="art hov-thumb press w-full h-full max-h-[14rem] flex flex-col gap-1">
-          <span className="relative block w-full flex-1 min-h-0">
+          <span className="thumb-slot relative block w-full flex-1 min-h-0">
             <span data-rank={rankLetter(card.upgrades)} className="rank-frame absolute top-0 h-full left-1/2 -translate-x-1/2 aspect-square md:aspect-[4/5] max-w-full bg-[var(--panel)]">
               <span className="absolute inset-0 overflow-hidden">
                 <img src={c?.image_url} alt="" className="w-full h-full object-cover object-top" />
               </span>
               <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: POWER_HEX[c?.power_type] }} />
               <span className="tag poster text-xs left-0 top-1.5">{slot}</span>
-              {note && <span className="label !text-[0.5625rem] absolute right-0 top-1.5 bg-[var(--spot)] !text-[#fff] px-1 py-0.5">{note[0]}</span>}
+              {note && <span className="label !text-[0.75rem] absolute right-0 top-1.5 bg-[var(--spot)] !text-[#fff] px-1 py-0.5">{note[0]}</span>}
               <RankTag upgrades={card.upgrades} className="absolute right-0 bottom-0 text-lg sm:text-2xl" />
             </span>
           </span>
@@ -143,7 +143,7 @@ export default function Squad() {
         <div className="tone absolute inset-0" aria-hidden="true" />
         {ROWS.map(([label, slots]) => (
           <div key={label} className="relative flex justify-center items-stretch gap-2 sm:gap-5 min-h-0">
-            <p className="label muted !text-[0.5625rem] absolute left-0 inset-y-0 w-3 flex items-center justify-center rotate-180 [writing-mode:vertical-rl]">{label}</p>
+            <p className="label muted !text-[0.75rem] absolute left-0 inset-y-0 w-3 flex items-center justify-center rotate-180 [writing-mode:vertical-rl]">{label}</p>
             {slots.map(token)}
           </div>
         ))}

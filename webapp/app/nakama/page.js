@@ -43,12 +43,12 @@ export default function Nakama() {
     return () => { current = false; clearTimeout(wait) }
   }, [search])
 
-  if (loading) return <PageSkeleton nav="nakama" title="Nakama" width="max-w-3xl" />
+  if (loading) return <PageSkeleton nav="nakama" title="Nakama" />
 
   const searching = search.trim().length >= 2
 
   return (
-    <Screen nav="nakama" width="max-w-3xl">
+    <Screen nav="nakama">
       <PageHead title="Nakama" sub="Your comrades. Tap one to spar or fight." />
       <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Find a player by name..."
         aria-label="Find a player by name" className="field mb-3" />

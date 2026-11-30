@@ -8,13 +8,14 @@ export default function Games() {
   const router = useRouter()
 
   return (
-    <Screen nav="games" width="max-w-4xl">
+    <Screen nav="games">
       <PageHead title="Games" sub="Play solo or with friends. No account needed." />
 
       <div className="flex flex-col gap-3">
         <Panel i={1} className="hov" pageClass="!bg-[#12100e] text-[#f3efe4]">
           <div className="tone absolute -z-10 inset-0" style={{ '--ink': '#f3efe4' }} aria-hidden="true" />
-          <button onClick={() => router.push('/')} className="press w-full text-left p-5 flex items-center justify-between gap-4">
+          {/* this card is dark in both themes, so it always flips to cream */}
+          <button onClick={() => router.push('/')} style={{ '--accent': '#f3efe4', '--accent-ink': '#12100e' }} className="tap-accent press w-full text-left p-5 flex items-center justify-between gap-4">
             <span>
               <span className="label block mb-2">Season game · Account</span>
               <span className="poster block text-3xl">Gyokan Legends</span>

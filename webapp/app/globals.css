@@ -20,6 +20,12 @@
   --color-amber-400: var(--spot-text);
   --color-amber-500: var(--spot);
   --color-on-accent: #fff;
+
+  /* one step up from Tailwind's 12/14px so small text is easier to read */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
 }
 
 :root {
@@ -56,10 +62,10 @@ p { text-wrap: pretty; }
 }
 .label {
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.2;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -74,9 +80,9 @@ p { text-wrap: pretty; }
   align-items: center;
   gap: 0.375rem;
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   padding: 0.3rem 0.7rem;

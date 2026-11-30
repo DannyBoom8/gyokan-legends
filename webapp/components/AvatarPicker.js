@@ -15,7 +15,7 @@ export default function AvatarPicker({ open, list, current, error, onPick, onClo
       aria-labelledby="avatar-title" className="picker">
       <div className="flex items-center justify-between gap-3 p-4 border-b-[3px] border-current">
         <h2 id="avatar-title" className="poster text-2xl">Choose your picture</h2>
-        <button onClick={onClose} className="label border-2 border-current px-3 py-2">Close</button>
+        <button onClick={onClose} className="tap-accent label border-2 border-current px-3 py-2">Close</button>
       </div>
       {error && <p role="alert" className="px-4 pt-3 text-sm font-semibold" style={{ color: 'var(--spot-text)' }}>{error}</p>}
       <ul className="grid grid-cols-3 sm:grid-cols-5 gap-3 p-4 overflow-y-auto">

@@ -92,12 +92,12 @@ export default function Lineup() {
       <div key={`${def.type}-${i}`} className={cell}>
         <button onClick={() => router.push(`/characters?slot=${def.type}&position=${firstFreePosition(def)}&lineup=${party?.id}`)}
           aria-label={`Recruit ${def.type}`} className={`hov-thumb press ${tall}`}>
-          <span className="relative flex-1 min-h-0">
+          <span className="thumb-slot relative flex-1 min-h-0">
             <span className={`${frame} border-2 border-dashed border-[var(--line)] bg-[var(--panel)] flex items-center justify-center muted`}>
               <Icon name="plus" size={24} />
             </span>
           </span>
-          <span className="label muted !text-[0.625rem] block truncate">{def.type}</span>
+          <span className="label muted !text-[0.75rem] block truncate">{def.type}</span>
         </button>
       </div>
     )
@@ -111,13 +111,13 @@ export default function Lineup() {
           onFocus={() => canHover() && setActive(slot.id)}
           aria-label={`${c?.name}, ${def.type}, rated ${c?.overall}`}
           className={`art hov-thumb press ${tall}`}>
-          <span className="relative flex-1 min-h-0">
+          <span className="thumb-slot relative flex-1 min-h-0">
             <span className={`${frame} border-[3px] bg-[var(--panel)] ${open ? 'border-[var(--spot)]' : 'border-[var(--line)]'}`}>
             <span className="absolute inset-0 overflow-hidden">
               <img src={c?.image_url} alt="" className="w-full h-full object-cover object-top" />
             </span>
             <span className="absolute inset-x-0 top-0 h-1.5" style={{ background: tc }} />
-            {medic && <span className="label !text-[0.5625rem] absolute left-0 top-1.5 bg-green-600 text-white px-1.5 py-0.5">Medic</span>}
+            {medic && <span className="label !text-[0.75rem] absolute left-0 top-1.5 bg-green-600 text-white px-1.5 py-0.5">Medic</span>}
             <span className="tag poster text-sm right-0 bottom-0">{c?.overall}</span>
             </span>
           </span>
@@ -135,8 +135,8 @@ export default function Lineup() {
                   <div className="min-w-0">
                     <p className="poster text-xl">{c?.name}</p>
                     <p className="muted text-xs truncate mt-1">{c?.anime_title}</p>
-                    <p className="label type-text !text-[0.6875rem] mt-2 !whitespace-normal">{c?.power_type} · OVR {c?.overall} · {formatGold(c?.gold_cost)}</p>
-                    <p className="label muted !text-[0.625rem] mt-1">{def.type} · {def.points} pts / win</p>
+                    <p className="label type-text !text-[0.75rem] mt-2 !whitespace-normal">{c?.power_type} · OVR {c?.overall} · {formatGold(c?.gold_cost)}</p>
+                    <p className="label muted !text-[0.75rem] mt-1">{def.type} · {def.points} pts / win</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-7 gap-1 mt-3">
@@ -144,7 +144,7 @@ export default function Lineup() {
                     <div key={key} className="flex flex-col items-center gap-1">
                       <div className="h-10 w-full bg-zinc-800 flex items-end"><div className="w-full" style={{ height: `${c?.[key] ?? 0}%`, background: tc }} /></div>
                       <span className="num text-xs">{c?.[key]}</span>
-                      <span className="label muted !text-[0.5625rem] !tracking-[0.06em]">{lab}</span>
+                      <span className="label muted !text-[0.75rem] !tracking-[0.06em]">{lab}</span>
                     </div>
                   ))}
                 </div>
@@ -175,7 +175,7 @@ export default function Lineup() {
       <div className="tone absolute inset-0" aria-hidden="true" />
       {LINEUP.map(([label, cells], r) => (
         <div key={label} className={`relative flex justify-center items-stretch gap-2 sm:gap-5 min-h-0 ${label === 'Bench' ? 'border-t-2 border-dashed border-[var(--line)] pt-1.5' : ''}`}>
-          <p className="label muted !text-[0.5625rem] absolute left-0 inset-y-0 w-3 flex items-center justify-center rotate-180 [writing-mode:vertical-rl]">{label}</p>
+          <p className="label muted !text-[0.75rem] absolute left-0 inset-y-0 w-3 flex items-center justify-center rotate-180 [writing-mode:vertical-rl]">{label}</p>
           {cells.map(([type, i], n) => token(SLOT_DEFS.find(d => d.type === type), i, { right: n < cells.length / 2, top: r < 2 }))}
         </div>
       ))}
@@ -226,7 +226,7 @@ export default function Lineup() {
                               <span className="flex-1 min-w-0">
                                 <span className="poster block text-lg truncate">{slot.characters?.name}</span>
                                 <span className="block muted text-xs truncate mt-1">{slot.characters?.anime_title}</span>
-                                <span className="label type-text block mt-2 !text-[0.6875rem]">{slot.characters?.power_type || '—'}</span>
+                                <span className="label type-text block mt-2 !text-[0.75rem]">{slot.characters?.power_type || '—'}</span>
                               </span>
                             </button>
                             <div className="self-stretch flex flex-col items-end justify-between flex-shrink-0">

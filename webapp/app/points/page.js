@@ -40,13 +40,13 @@ export default function Points() {
     load()
   }, [])
 
-  if (loading) return <PageSkeleton nav="points" title="Points" width="max-w-3xl" />
+  if (loading) return <PageSkeleton nav="points" title="Points" />
 
   const totalThisWeek = formatPoints(points.reduce((sum, p) => sum + Number(p.final_points || 0), 0))
   const seasonPoints = formatPoints(rankData?.season_points)
 
   return (
-    <Screen nav="points" width="max-w-3xl">
+    <Screen nav="points">
       <PageHead title="Points" sub="Your scoring log" />
 
       <div className="flex flex-col gap-3">

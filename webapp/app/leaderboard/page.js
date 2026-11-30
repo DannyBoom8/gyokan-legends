@@ -30,13 +30,13 @@ export default function Leaderboard() {
 
   useEffect(() => { fetchAvatars().then(setAvatars); load() }, [])
 
-  if (!data) return <PageSkeleton nav="leaderboard" title="Leaderboard" width="max-w-3xl" />
+  if (!data) return <PageSkeleton nav="leaderboard" title="Leaderboard" />
 
   const { me, country } = data
   const sub = { players: 'Season points · top 100 players', guilds: 'Guild points: every member’s season points', mine: me.guild_name || 'Your guild' }[tab]
 
   return (
-    <Screen nav="leaderboard" width="max-w-3xl">
+    <Screen nav="leaderboard">
       <PageHead title="Leaderboard" sub={sub} aside={
         <p className="label flex items-center gap-2"><span className="bg-[var(--spot)] text-white px-2.5 py-1.5">{COUNTRIES[country]}</span><span className="muted hidden sm:inline">Worldwide soon</span></p>
       } />

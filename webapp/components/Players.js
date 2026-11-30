@@ -148,14 +148,14 @@ export function PlayerSheet({ player, me, avatars, onClose, onChange }) {
           <p className={`label mt-1 ${rankInfo(player.current_rank).color}`}>{player.current_rank}</p>
           {player.cup_wins > 0 && <p className="mt-2"><ChampionBadge wins={player.cup_wins}><span aria-hidden="true">Cup champion </span></ChampionBadge></p>}
         </div>
-        <button onClick={onClose} className="label self-start border-2 border-current px-3 py-2">Close</button>
+        <button onClick={onClose} className="tap-accent label self-start border-2 border-current px-3 py-2">Close</button>
       </div>
 
       <div className="overflow-y-auto">
         <dl className="grid grid-cols-3 divide-x-2 divide-current/25 p-4">
           {[['Season', formatPoints(player.season_points)], ['All-time', formatPoints(player.all_time_points)], ['Battle record', record(player)]].map(([k, v]) => (
             <div key={k} className="min-w-0 px-2 min-[360px]:px-3 first:pl-0">
-              <dt className="label muted !text-[0.625rem] !whitespace-normal">{k}</dt>
+              <dt className="label muted !text-[0.75rem] !whitespace-normal">{k}</dt>
               <dd className="poster text-lg sm:text-2xl whitespace-nowrap mt-1.5">{v}</dd>
             </div>
           ))}

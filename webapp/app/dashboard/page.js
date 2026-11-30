@@ -26,7 +26,7 @@ function Countdown({ target }) {
       {parts.map(([lab, v]) => (
         <div key={lab} aria-hidden="true" className="text-center py-1">
           <p className="poster text-[clamp(1.75rem,16cqi,3rem)]">{String(v).padStart(2, '0')}</p>
-          <p className="label !text-[0.625rem] mt-2 opacity-70">{lab}</p>
+          <p className="label !text-[0.75rem] mt-2 opacity-70">{lab}</p>
         </div>
       ))}
     </div></div>
@@ -195,7 +195,7 @@ export default function Dashboard() {
             <button onClick={() => { setPickError(''); setPicking(true) }} aria-label="Change your profile picture"
               className="art relative min-h-[15rem] lg:min-h-0 overflow-hidden border-l-[3px] border-[var(--line)]">
               {avatar && <img src={avatar.image_url} alt={avatar.name} className="absolute inset-0 w-full h-full object-cover object-top" />}
-              <span className="label !whitespace-normal text-left max-w-full absolute left-0 bottom-0 bg-[var(--ink)] text-[var(--paper)] px-3 py-2 !text-[0.625rem]">Change picture</span>
+              <span className="label !whitespace-normal text-left max-w-full absolute left-0 bottom-0 bg-[var(--ink)] text-[var(--paper)] px-3 py-2 !text-[0.75rem]">Change picture</span>
             </button>
 
             <div className="col-span-2 border-t-[3px] border-[var(--line)] px-4 md:px-6 py-4 lg:py-2 lg:pr-[calc(var(--s)+16px)]">
@@ -221,7 +221,7 @@ export default function Dashboard() {
               <dl className="grid grid-cols-3 divide-x-2 divide-current/25 border-y-2 border-current/25">
                 {[['Position', place < 0 ? '—' : `#${place + 1}`], ['Scored', formatPoints(weekPoints)], ['Lineup', lineupProblem || 'Ready']].map(([k, v]) => (
                   <div key={k} className="min-w-0 px-2 py-2 lg:py-1 first:pl-0">
-                    <dt className="label !text-[0.625rem] opacity-70 !whitespace-normal">{k}</dt>
+                    <dt className="label !text-[0.75rem] opacity-70 !whitespace-normal">{k}</dt>
                     <dd className="poster text-2xl lg:text-xl mt-1 lg:mt-0.5 break-words">{v}</dd>
                   </div>
                 ))}
@@ -242,7 +242,7 @@ export default function Dashboard() {
                 {standings.map(s => (
                   <li key={s.label} className="min-w-0 flex">
                     <button onClick={() => router.push(s.path)} className="hov-tile w-full min-w-0 bg-[var(--panel)] text-left px-3 py-3 lg:py-1.5">
-                      <span className="label muted block !text-[0.625rem]">{s.label}</span>
+                      <span className="label muted block !text-[0.75rem]">{s.label}</span>
                       <span className="poster block text-xl lg:text-lg mt-1.5 lg:mt-1 break-words lg:truncate">{s.value}</span>
                       <span className="muted block text-xs mt-1 lg:hidden xl:block xl:truncate">{s.hint}</span>
                     </button>
@@ -263,7 +263,7 @@ export default function Dashboard() {
                     <button onClick={() => router.push(m.path)} className="toc hov-row w-full flex items-center gap-3 px-3 py-3.5 lg:py-0.5 text-left">
                       <span className="flex-1 min-w-0">
                         <span className="block text-[0.9375rem] lg:text-sm lg:leading-tight font-semibold">{m.label}<span className="sr-only">{m.done ? ', done' : ', not done'}</span></span>
-                        <span className="label muted lg:!text-[0.625rem]">{m.value}</span>
+                        <span className="label muted lg:!text-[0.75rem]">{m.value}</span>
                       </span>
                       <span className={`w-7 h-7 flex items-center justify-center flex-shrink-0 ${m.done ? 'bg-[var(--spot)] text-white' : 'border-2 border-current/40'}`} aria-hidden="true">
                         {m.done && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
@@ -285,9 +285,9 @@ export default function Dashboard() {
                   <li key={r.name} aria-current={n === tier ? 'step' : undefined}
                     className={`hov-card relative isolate px-3 py-3 ${n === tier ? 'bg-[var(--spot)] text-white' : 'bg-[var(--panel)]'}`}>
                     {n > tier && <span className="tone absolute -z-10 inset-0" aria-hidden="true" />}
-                    <p className={`label !text-[0.625rem] ${n === tier ? '' : 'muted'}`}>{n === tier ? 'You are here' : n < tier ? 'Cleared' : 'Locked'}</p>
+                    <p className={`label !text-[0.75rem] ${n === tier ? '' : 'muted'}`}>{n === tier ? 'You are here' : n < tier ? 'Cleared' : 'Locked'}</p>
                     <p className="poster text-xl mt-1.5">{r.name}</p>
-                    <p className={`label mt-1 !text-[0.6875rem] ${n === tier ? '' : 'muted'}`}>{r.min} pts</p>
+                    <p className={`label mt-1 !text-[0.75rem] ${n === tier ? '' : 'muted'}`}>{r.min} pts</p>
                   </li>
                 ))}
               </ol>

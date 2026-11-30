@@ -32,7 +32,7 @@ export default function GamePage({ game }) {
   }, [game.slug])
 
   return (
-    <Screen nav="games" width="max-w-3xl">
+    <Screen nav="games">
       <PageHead title={game.title} sub={game.blurb} back="/games" backLabel="Games" />
 
       <div className="ux box arrive p-3 sm:p-5" style={{ '--i': 1 }}>

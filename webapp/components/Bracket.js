@@ -24,7 +24,7 @@ export default function Bracket({ cup, shown, onPick }) {
     return slot.bye ? (
       <p className="w-full border-2 border-dashed border-current/50 px-2 py-2">
         <span className="poster block text-base break-words">{slot.bye.name}</span>
-        <span className="label muted block mt-1 !text-[0.625rem] !whitespace-normal">Bye · through</span>
+        <span className="label muted block mt-1 !text-[0.75rem] !whitespace-normal">Bye · through</span>
       </p>
     ) : (
       <button onClick={() => onPick(shown === id ? null : id)} aria-expanded={shown === id}
@@ -35,7 +35,7 @@ export default function Bracket({ cup, shown, onPick }) {
             <span key={side} className={`flex items-center gap-2 px-2 py-1.5 ${won ? 'bg-[var(--spot)] !text-[#fff]' : ''}`}>
               <span className={`flex-1 min-w-0 ${won ? '' : 'opacity-60'}`}>
                 <span className={`poster block text-base break-words ${won ? '' : 'line-through decoration-2'}`}>{slot[side].name}</span>
-                <span className="label block mt-1 !text-[0.625rem] !whitespace-normal">
+                <span className="label block mt-1 !text-[0.75rem] !whitespace-normal">
                   {slot[side].tag} · {won ? (final ? 'Champions' : 'Through') : final ? 'Runner-up' : 'Out'}
                 </span>
               </span>

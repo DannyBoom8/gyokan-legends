@@ -23,10 +23,10 @@ const SHAPES = {
 }
 
 // Placeholders inside the same shell as the real page (header and navigation included), so nothing jumps when data lands.
-// Give it the page's nav, title and width.
-export default function PageSkeleton({ variant = 'list', nav, title, width }) {
+// Give it the page's nav and title.
+export default function PageSkeleton({ variant = 'list', nav, title }) {
   return (
-    <Screen nav={nav} width={width} fit={variant === 'dashboard' ? 'desktop' : undefined}>
+    <Screen nav={nav} fit={variant === 'dashboard' ? 'desktop' : undefined}>
       {title ? <PageHead title={title} compact={nav === 'lineup' || nav === 'squad'} /> : (
         <div className="border-b-4 border-[var(--line)] pb-2 mb-3">
           {variant === 'dashboard' ? <Wordmark className="w-48 md:w-56" /> : <Sk className="h-10 w-48" />}

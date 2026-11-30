@@ -80,7 +80,7 @@ export default function Versus({ me }) {
         <dl className="grid grid-cols-2 divide-x-2 divide-current/25 p-4">
           {[['Ranked battles left today', left], ['Your record', record(row)]].map(([k, v]) => (
             <div key={k} className="min-w-0 px-3 first:pl-0">
-              <dt className="label muted !text-[0.625rem] !whitespace-normal">{k}</dt>
+              <dt className="label muted !text-[0.75rem] !whitespace-normal">{k}</dt>
               <dd className="poster text-3xl mt-1.5">{v}</dd>
             </div>
           ))}
@@ -107,7 +107,7 @@ export default function Versus({ me }) {
                 {p.line.map(f => (
                   <li key={f.card_id} data-rank={rankLetter(f.upgrades)} className="rank-frame relative">
                     <img src={chars[f.character_id]?.image_url} alt={chars[f.character_id]?.name} title={chars[f.character_id]?.name} loading="lazy" className="block w-9 h-11 object-cover object-top" />
-                    <RankTag upgrades={f.upgrades} className="absolute right-0 bottom-0 !text-[0.625rem] !px-1 !py-0.5" />
+                    <RankTag upgrades={f.upgrades} className="absolute right-0 bottom-0 !text-[0.75rem] !px-1 !py-0.5" />
                   </li>
                 ))}
               </ul>

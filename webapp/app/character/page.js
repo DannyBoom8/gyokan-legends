@@ -64,7 +64,7 @@ function CharacterProfile() {
       <PageHead title={char.name} sub={char.anime_title} back />
 
       <div className="grid gap-3 lg:grid-cols-12 items-start">
-        <Panel i={1} className="hov art lg:col-span-4 w-full max-w-md justify-self-center">
+        <Panel i={1} className="hov art lg:col-span-4 w-full max-w-md lg:max-w-none justify-self-center">
           <img src={char.image_url} alt={char.name} className="block w-full aspect-[3/4] object-cover object-top" />
           {char.power_type && (
             <span className="poster absolute left-0 bottom-0 text-xl bg-[var(--ink)] text-[var(--paper)] px-3 py-2">
@@ -78,7 +78,7 @@ function CharacterProfile() {
             <dl className="grid grid-cols-3 divide-x-2 divide-current/25">
               {[['Overall', char.overall ?? '—'], ['Cost', formatGold(char.gold_cost)], ['Record', `${record.W}-${record.D}-${record.L}`]].map(([label, value]) => (
                 <div key={label} className="px-3 first:pl-0">
-                  <dt className="label muted !text-[0.625rem]">{label}</dt>
+                  <dt className="label muted !text-[0.75rem]">{label}</dt>
                   <dd className="poster text-3xl mt-1.5">{value}</dd>
                 </div>
               ))}
